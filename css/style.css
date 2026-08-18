@@ -265,7 +265,7 @@ html[dir="rtl"] .nav-links a:hover::after{ transform-origin:right; }
   font-family:var(--font-mono); font-size:.7rem; letter-spacing:.04em;
 }
 .lang-switch button{
-  background:none; border:none; color:inherit; padding:.4em .9em;
+  background:none; border:none; color:inherit; padding:.65em .95em;
   opacity:.72; transition:opacity var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
 .lang-switch button[aria-pressed="true"]{ opacity:1; background:rgba(36,24,38,.08); }
@@ -277,7 +277,9 @@ html[dir="rtl"] .nav-links a:hover::after{ transform-origin:right; }
 @media(min-width:900px){ .nav-cta{ display:inline-flex; } }
 
 .hamburger{
-  display:flex; flex-direction:column; gap:5px; background:none; border:none; padding:6px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  background:none; border:none; padding:6px;
+  min-width:44px; min-height:44px;
 }
 .hamburger span{ width:24px; height:1.5px; background:currentColor; transition:transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease); }
 @media(min-width:900px){ .hamburger{ display:none; } }
@@ -295,7 +297,11 @@ html[dir="rtl"] .nav-links a:hover::after{ transform-origin:right; }
 }
 .mobile-menu.open{ transform:translateY(0); }
 .mobile-menu-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:3em; }
-.mobile-menu-close{ background:none; border:none; color:var(--paper); font-size:1.6rem; padding:6px; }
+.mobile-menu-close{
+  background:none; border:none; color:var(--paper); font-size:1.6rem; padding:6px;
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:44px; min-height:44px;
+}
 .mobile-menu nav{ display:flex; flex-direction:column; gap:.3em; margin-top:1em; }
 .mobile-menu nav a{
   font-family:var(--font-display);
@@ -690,13 +696,16 @@ html[lang="ar"] .product-price-out{ text-transform:none; }
   position:absolute; top:24px; inset-inline-end:28px;
   background:none; border:none; color:var(--paper); font-size:2rem; line-height:1;
   padding:6px;
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:44px; min-height:44px;
 }
 
 /* ============================================================
    VIDEO SECTION (real atelier footage — portrait footage,
    presented as an editorial insert beside the copy rather than
    force-cropped into a landscape frame)
-   ============================================================ */.video-layout{
+   ============================================================ */
+.video-layout{
   display:flex; align-items:center; gap:72px;
 }
 @media(max-width:860px){ .video-layout{ flex-direction:column; align-items:flex-start; gap:40px; } }
@@ -737,7 +746,9 @@ html[lang="ar"] .product-price-out{ text-transform:none; }
 .address-modal.open .address-panel{ transform:translateY(0); }
 .address-panel-close{
   position:absolute; top:18px; inset-inline-end:18px;
-  background:none; border:none; font-size:1.5rem; color:var(--ink-soft); padding:4px;
+  background:none; border:none; font-size:1.5rem; color:var(--ink-soft);
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:44px; min-height:44px;
 }
 .address-panel h3{ font-size:1.3rem; margin:.3em 0 .2em; }
 .address-panel .lede{ font-size:.92rem; margin-bottom:1.6em; max-width:none; }
