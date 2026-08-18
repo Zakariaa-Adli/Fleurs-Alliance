@@ -20,7 +20,59 @@
     initCategoryGrid();
     initAddressSwitcher();
     initGalleryLightbox();
+    initLangSwitcher();
   });
+
+  function initLangSwitcher(){
+    const switchers = document.querySelectorAll("[data-lang-switcher]");
+    if(!switchers.length) return;
+
+    function closeAll(except){
+      switchers.forEach(s=>{
+        if(s === except) return;
+        s.setAttribute("data-open", "false");
+        const trigger = s.querySelector("[data-lang-trigger]");
+        if(trigger) trigger.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    switchers.forEach(s=>{
+      const trigger = s.querySelector("[data-lang-trigger]");
+      const menu = s.querySelector("[data-lang-menu]");
+      if(!trigger || !menu) return;
+
+      trigger.addEventListener("click", (e)=>{
+        e.stopPropagation();
+        const isOpen = s.getAttribute("data-open") === "true";
+        closeAll(s);
+        s.setAttribute("data-open", isOpen ? "false" : "true");
+        trigger.setAttribute("aria-expanded", isOpen ? "false" : "true");
+        if(!isOpen){
+          const active = menu.querySelector('[aria-pressed="true"]') || menu.querySelector("[data-lang-btn]");
+          if(active) active.focus();
+        }
+      });
+
+      menu.addEventListener("keydown", (e)=>{
+        if(e.key === "Escape"){
+          s.setAttribute("data-open", "false");
+          trigger.setAttribute("aria-expanded", "false");
+          trigger.focus();
+        }
+      });
+
+      menu.querySelectorAll("[data-lang-btn]").forEach(opt=>{
+        opt.addEventListener("click", ()=>{
+          s.setAttribute("data-open", "false");
+          trigger.setAttribute("aria-expanded", "false");
+          trigger.focus();
+        });
+      });
+    });
+
+    document.addEventListener("click", ()=> closeAll(null));
+    document.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeAll(null); });
+  }
 
   function initNav(){
     const nav = document.querySelector(".nav");

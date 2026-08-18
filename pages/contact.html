@@ -74,9 +74,17 @@
           <span data-address-current>Gauthier, Casablanca</span>
         </button>
       </div>
-      <div class="lang-switch" role="group" aria-label="Langue / اللغة">
-        <button type="button" data-lang-btn="fr" aria-pressed="true">FR</button>
-        <button type="button" data-lang-btn="ar" aria-pressed="false">ع</button>
+      <div class="lang-switcher" data-lang-switcher>
+        <button type="button" class="lang-trigger" data-lang-trigger aria-haspopup="true" aria-expanded="false" aria-label="Changer de langue / تغيير اللغة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18M12 3c2.4 2.5 3.8 5.8 3.8 9s-1.4 6.5-3.8 9c-2.4-2.5-3.8-5.8-3.8-9s1.4-6.5 3.8-9z"></path>
+          </svg>
+        </button>
+        <div class="lang-menu" data-lang-menu role="menu">
+          <button type="button" class="lang-option" data-lang-btn="fr" role="menuitemradio" aria-pressed="true"><span class="lang-flag" aria-hidden="true">🇫🇷</span> Français</button>
+          <button type="button" class="lang-option" data-lang-btn="ar" role="menuitemradio" aria-pressed="false"><span class="lang-flag" aria-hidden="true">🇲🇦</span> العربية</button>
+        </div>
       </div>
       <a class="btn btn-primary btn-sm nav-cta" href="https://wa.me/212666655233" target="_blank" rel="noopener" data-i18n="nav.cta">Commander sur WhatsApp</a>
       <button class="hamburger" data-menu-open aria-label="Ouvrir le menu" aria-expanded="false">
@@ -100,9 +108,17 @@
   <div class="mobile-menu-foot">
     <a class="btn btn-primary" href="https://wa.me/212666655233" target="_blank" rel="noopener" data-i18n="nav.cta">Commander sur WhatsApp</a>
     <button type="button" class="btn btn-ghost" data-address-open data-i18n="nav.changeAddr">Changer l'adresse</button>
-    <div class="lang-switch" role="group" aria-label="Langue / اللغة">
-      <button type="button" data-lang-btn="fr" aria-pressed="true">FR</button>
-      <button type="button" data-lang-btn="ar" aria-pressed="false">ع</button>
+    <div class="lang-switcher" data-lang-switcher>
+      <button type="button" class="lang-trigger" data-lang-trigger aria-haspopup="true" aria-expanded="false" aria-label="Changer de langue / تغيير اللغة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3 12h18M12 3c2.4 2.5 3.8 5.8 3.8 9s-1.4 6.5-3.8 9c-2.4-2.5-3.8-5.8-3.8-9s1.4-6.5 3.8-9z"></path>
+        </svg>
+      </button>
+      <div class="lang-menu" data-lang-menu role="menu">
+        <button type="button" class="lang-option" data-lang-btn="fr" role="menuitemradio" aria-pressed="true"><span class="lang-flag" aria-hidden="true">🇫🇷</span> Français</button>
+        <button type="button" class="lang-option" data-lang-btn="ar" role="menuitemradio" aria-pressed="false"><span class="lang-flag" aria-hidden="true">🇲🇦</span> العربية</button>
+      </div>
     </div>
   </div>
 </div>
