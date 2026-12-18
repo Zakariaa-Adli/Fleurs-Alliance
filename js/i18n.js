@@ -8,11 +8,11 @@ const FA_DICT = {
     dir: "ltr",
     meta: {
       siteName: "Lorist",
-      titleHome: "Lorist — Floral & Events | Fleurs à Casablanca, livrées à domicile",
+      titleHome: "Lorist, Floral & Events | Fleurs à Casablanca, livrées à domicile",
       descHome: "Lorist, Floral & Events à Casablanca : fleurs naturelles, artificielles et séchées. Bouquets, box et compositions signées Fleurs Alliance, livraison à domicile.",
-      titleCatalogue: "Catalogue — Lorist | Bouquets, Box, Plantes & Compositions",
+      titleCatalogue: "Catalogue Lorist | Bouquets, box, plantes et compositions",
       descCatalogue: "Le catalogue Lorist : plantes, bouquets, box fleuris, compositions séchées et artificielles. Prix en MAD, livraison à domicile à Casablanca.",
-      titleContact: "Nous trouver — Lorist | Casablanca",
+      titleContact: "Nous trouver | Lorist, Casablanca",
       descContact: "Lorist, Floral & Events à Casablanca. Téléphone et WhatsApp, commande et livraison à domicile dans toute la ville."
     },
     nav: {
@@ -26,19 +26,20 @@ const FA_DICT = {
     },
     hero: {
       badge: "Livraison à domicile",
-      eyebrow: "Lorist · Floral & Events",
+      eyebrow: "Lorist, Floral & Events",
       title: "Des fleurs composées avec soin, livrées à Casablanca.",
-      lede: "Naturelles, artificielles ou séchées — bouquets, box et compositions préparés à la main et livrés chez vous, le jour même.",
-      tagNatural: "Natural",
-      tagArtificial: "Artificial",
-      tagDried: "Dried",
+      lede: "Naturelles, artificielles ou séchées : bouquets, box et compositions préparés à la main et livrés chez vous, le jour même.",
+      tagNatural: "Naturelles",
+      tagArtificial: "Artificielles",
+      tagDried: "Séchées",
       cta1: "Commander sur WhatsApp",
       cta2: "Voir le catalogue",
       scroll: "Découvrir",
-      logoAlt: "Lorist — Floral & Events"
+      logoAlt: "Lorist, Floral & Events",
+      note: "Atelier Gauthier, Casablanca"
     },
     storebar: {
-      eyebrow: "Vendu &amp; préparé par",
+      eyebrow: "Vendu et préparé par",
       name: "Fleurs Alliance",
       tag: "Flowers, Gifts",
       location: "Casablanca, Maroc",
@@ -49,53 +50,53 @@ const FA_DICT = {
     },
     intro: {
       eyebrow: "L'atelier",
-      title: "Un fleuriste pensé pour durer, une expérience pensée pour vous",
-      body: "Lorist réunit les créations florales de Fleurs Alliance : bouquets frais, arrangements séchés et fleurs artificielles haut de gamme, pour les particuliers comme pour les événements — mariages, ouvertures, tables de fête. Chaque commande est préparée à la main, fleur par fleur, puis livrée directement à votre porte, partout à Casablanca.",
+      title: "Chaque bouquet est monté à la main à l'atelier",
+      body: "Lorist présente les créations de Fleurs Alliance : bouquets frais, compositions séchées et fleurs artificielles. Pour un cadeau ou un événement : mariage, ouverture, table de fête. Chaque commande est montée à la main, puis livrée à Casablanca.",
       stat1n: "5.0", stat1l: "note moyenne des commandes",
       stat2n: "14", stat2l: "catégories de créations",
       stat3n: "3", stat3l: "familles de fleurs : fraîches, séchées, artificielles"
     },
     occasions: {
       eyebrow: "Catégories",
-      title: "Une fleur pour chaque instant",
+      title: "Choisir par catégorie",
       cta: "Voir la catégorie"
     },
     signature: {
       eyebrow: "Le catalogue",
       title: "Nos créations les plus demandées",
-      note: "Sélection de créations et tarifs pratiqués sur nos canaux de commande — le catalogue complet, avec toutes les catégories, est consultable sur la page Catalogue.",
+      note: "Prix affichés sur nos canaux de commande. Le catalogue complet, avec toutes les catégories, est sur la page Catalogue.",
       cta: "Voir tout le catalogue",
       soldOut: "Épuisé"
     },
     gallery: {
-      eyebrow: "En images",
+      eyebrow: "Photos",
       title: "L'atelier, en vrai",
-      body: "Un aperçu de nos créations récentes — box, bouquets et compositions préparés dans notre atelier de Casablanca."
+      body: "Quelques créations récentes, montées dans notre atelier à Casablanca."
     },
     video: {
-      eyebrow: "En mouvement",
-      title: "Composé à la main, avant chaque livraison",
-      body: "Chaque commande Lorist est assemblée fleur par fleur dans notre atelier, puis emballée avec soin avant de partir vers vous."
+      eyebrow: "Vidéo",
+      title: "Monté à la main avant chaque livraison",
+      body: "Chaque commande est montée fleur par fleur à l'atelier, puis emballée avant la livraison."
     },
     process: {
       eyebrow: "Comment ça marche",
       title: "De la commande à votre porte",
       s1t: "Choisissez", s1p: "Parcourez le catalogue Lorist ou décrivez-nous l'occasion directement par WhatsApp.",
       s2t: "Nous composons", s2p: "Chaque bouquet ou box est assemblé à la main dans notre atelier, le jour même de la commande.",
-      s3t: "Livraison à Casablanca", s3p: "Remise à l'adresse de votre choix — frais de livraison fixes de 17.00 MAD, partout dans la ville."
+      s3t: "Livraison à Casablanca", s3p: "Remise à l'adresse de votre choix. Frais de livraison fixes de 17.00 MAD partout dans la ville."
     },
     proof: {
-      eyebrow: "La confiance de nos clients",
-      title: "Une communauté fidèle, saison après saison",
-      stat: "5,0", statUnit: "／5 — note moyenne des commandes livrées par Fleurs Alliance",
+      eyebrow: "Avis clients",
+      title: "La note de nos commandes livrées",
+      stat: "5,0", statUnit: "/5, note moyenne des commandes livrées par Fleurs Alliance",
       igTitle: "Suivez nos compositions",
-      igBody: "Notre plus belle vitrine reste notre atelier en images : nos créations suivent chaque mariage, chaque anniversaire, chaque saison.",
+      igBody: "Sur Instagram, nous montrons nos créations : mariages, anniversaires et nouveautés de saison.",
       igCta: "Voir @fleurs_alliance"
     },
     address: {
       eyebrow: "Livraison",
       title: "Changer l'adresse",
-      body: "Indiquez votre quartier pour connaître les délais de livraison estimés à Casablanca.",
+      body: "Indiquez votre quartier. Nous livrons partout à Casablanca.",
       inputLabel: "Adresse ou quartier",
       inputPlaceholder: "Ex. Gauthier, Maârif, Bourgogne…",
       langLabel: "Langue",
@@ -109,14 +110,14 @@ const FA_DICT = {
       eyebrow: "Nous trouver",
       title: "L'atelier, à Gauthier",
       addrLabel: "Adresse atelier", addr: "72, Rue Moussa Bnou Noussair, Quartier Gauthier, Casablanca 20200",
-      hoursLabel: "Horaires", hours: "Ouvert à partir de 9h, 7j/7 — merci de confirmer par téléphone avant de passer",
+      hoursLabel: "Horaires",       hours: "Ouvert dès 9h, 7j/7. Confirmez par téléphone avant de passer.",
       phoneLabel: "Téléphone / WhatsApp", phone: "+212 666-655 233",
       igLabel: "Instagram", ig: "@fleurs_alliance",
       cta: "Itinéraire",
       pin: "72 Rue Moussa Bnou Noussair"
     },
     footer: {
-      tagline: "Floral & Events — fleurs naturelles, artificielles et séchées, livrées à domicile à Casablanca.",
+      tagline: "Floral & Events : fleurs naturelles, artificielles et séchées, livrées à domicile à Casablanca.",
       navH: "Navigation",
       catH: "Catégories",
       infoH: "Informations",
@@ -125,30 +126,30 @@ const FA_DICT = {
       phone: "+212 666-655 233",
       ig: "Instagram @fleurs_alliance",
       hoursShort: "Dès 9h, 7j/7",
-      line: "« Une fleur bien choisie se souvient, elle, de l'occasion. »",
-      rights: "Lorist — Floral & Events, Casablanca.",
+      line: "Monté à la main à Gauthier, livré partout à Casablanca.",
+      rights: "Lorist, Floral & Events. Casablanca.",
       credit: "Créations préparées par Fleurs Alliance. Site indépendant, non affilié à Instagram, Glovo ou Yassir Food."
     },
     catPage: {
       eyebrow: "Catalogue complet",
       title: "Toutes nos créations",
-      lede: "Prix en dirhams marocains (MAD). Les compositions évoluent selon la saison et la disponibilité des fleurs — écrivez-nous pour une création sur mesure. Les articles marqués « Épuisé » seront de retour prochainement.",
+      lede: "Prix en dirhams marocains (MAD). Les compositions évoluent selon la saison et la disponibilité des fleurs. Écrivez-nous pour une création sur mesure. Les articles marqués « Épuisé » seront de retour prochainement.",
       cta: "Commander cette création",
-      note: "Catalogue non exhaustif. Photographies : créations réelles de l'atelier Fleurs Alliance, propriété de Lorist.",
+      note: "Catalogue non exhaustif. Photos : créations réelles de l'atelier Fleurs Alliance.",
       soldOut: "Épuisé",
       all: "Tout"
     },
     contactPage: {
       eyebrow: "Nous trouver",
       title: "Parlons de votre commande",
-      lede: "Pour toute commande, question sur une composition ou demande pour un événement, le plus rapide est de nous écrire directement sur WhatsApp ou Instagram.",
+      lede: "Pour commander ou poser une question, écrivez-nous sur WhatsApp ou Instagram.",
       cardOrderH: "Commander",
-      cardOrderP: "Décrivez-nous l'occasion, votre budget et la date souhaitée — nous vous répondons avec une proposition.",
+      cardOrderP: "Dites-nous l'occasion, votre budget et la date. Nous vous répondons avec une proposition.",
       cardVisitH: "Visiter l'atelier",
       cardVisitP: "L'atelier est ouvert au quartier Gauthier ; passez nous voir ou appelez avant de vous déplacer.",
       faqH: "Questions fréquentes",
-      faq1q: "Livrez-vous partout à Casablanca ?", faq1a: "Oui — frais de livraison fixes de 17.00 MAD partout à Casablanca ; le délai exact dépend de votre quartier, à confirmer par WhatsApp.",
-      faq2q: "Peut-on commander pour un mariage ou un événement ?", faq2a: "Oui — décor de cérémonie, centres de table et compositions sur mesure sont possibles, à discuter en amont selon la date et le lieu.",
+      faq1q: "Livrez-vous partout à Casablanca ?", faq1a: "Oui. Frais de livraison fixes de 17.00 MAD partout à Casablanca. Le délai exact dépend de votre quartier, à confirmer par WhatsApp.",
+      faq2q: "Peut-on commander pour un mariage ou un événement ?", faq2a: "Oui. Décor de cérémonie, centres de table et compositions sur mesure sont possibles. Parlons-en à l'avance, selon la date et le lieu.",
       faq3q: "Quels moyens de commande utilisez-vous ?", faq3a: "Directement par téléphone ou WhatsApp, via notre page Instagram, ou via les applications Glovo et Yassir Food sous le nom Fleurs Alliance."
     },
     langNames: { fr: "FR", ar: "ع" }
@@ -158,11 +159,11 @@ const FA_DICT = {
     dir: "rtl",
     meta: {
       siteName: "لوريست",
-      titleHome: "لوريست — Floral & Events | زهور بالدار البيضاء، توصيل للمنازل",
+      titleHome: "لوريست، Floral & Events | زهور بالدار البيضاء، توصيل للمنازل",
       descHome: "لوريست، Floral & Events بالدار البيضاء: زهور طبيعية واصطناعية ومجففة. باقات وصناديق وتنسيقات من إعداد Fleurs Alliance، توصيل للمنازل.",
-      titleCatalogue: "الكتالوج — لوريست | باقات، صناديق، نباتات وتنسيقات",
+      titleCatalogue: "الكتالوج | لوريست، باقات، صناديق، نباتات وتنسيقات",
       descCatalogue: "كتالوج لوريست: نباتات، باقات، صناديق مزهرة، تنسيقات مجففة واصطناعية. الأسعار بالدرهم، توصيل للمنازل بالدار البيضاء.",
-      titleContact: "أين نجدكم — لوريست | الدار البيضاء",
+      titleContact: "أين نجدكم | لوريست، الدار البيضاء",
       descContact: "لوريست، Floral & Events بالدار البيضاء. الهاتف وواتساب، الطلب والتوصيل للمنازل في جميع أنحاء المدينة."
     },
     nav: {
@@ -176,16 +177,17 @@ const FA_DICT = {
     },
     hero: {
       badge: "توصيل للمنازل",
-      eyebrow: "لوريست · Floral & Events",
+      eyebrow: "لوريست، Floral & Events",
       title: "زهور منسقة بعناية، توصَل داخل الدار البيضاء.",
-      lede: "طبيعية أو اصطناعية أو مجففة — باقات وصناديق وتنسيقات مُعدّة يدويًا وتصل إلى منزلكم في نفس اليوم.",
+      lede: "طبيعية أو اصطناعية أو مجففة: باقات وصناديق وتنسيقات مُعدّة يدويًا وتصل إلى منزلكم في نفس اليوم.",
       tagNatural: "طبيعية",
       tagArtificial: "اصطناعية",
       tagDried: "مجففة",
       cta1: "اطلب عبر واتساب",
       cta2: "شاهد الكتالوج",
       scroll: "اكتشف",
-      logoAlt: "لوريست — Floral & Events"
+      logoAlt: "لوريست، Floral & Events",
+      note: "ورشة غوتييه، الدار البيضاء"
     },
     storebar: {
       eyebrow: "يُباع ويُحضّر من طرف",
@@ -199,53 +201,53 @@ const FA_DICT = {
     },
     intro: {
       eyebrow: "الورشة",
-      title: "بائع زهور بُني ليدوم، وتجربة صُممت من أجلكم",
-      body: "يجمع لوريست تنسيقات Fleurs Alliance الزهرية: باقات طازجة وتنسيقات مجففة وزهور اصطناعية راقية، للأفراد وللمناسبات — الأعراس والافتتاحيات وموائد الأعياد. كل طلبية تُحضَّر يدويًا، زهرة بزهرة، ثم تُوصَّل مباشرة إلى بابكم في جميع أنحاء الدار البيضاء.",
+      title: "كل باقة تُحضَّر يدويًا في الورشة",
+      body: "يعرض لوريست تنسيقات Fleurs Alliance: باقات طازجة وتنسيقات مجففة وزهور اصطناعية. لهدية أو مناسبة: عرس، افتتاحية أو مائدة عيد. كل طلبية تُحضَّر يدويًا ثم تُوصَّل بالدار البيضاء.",
       stat1n: "5.0", stat1l: "متوسط تقييم الطلبيات",
       stat2n: "14", stat2l: "فئة من التنسيقات",
       stat3n: "3", stat3l: "عائلات من الزهور: طازجة، مجففة، اصطناعية"
     },
     occasions: {
       eyebrow: "الفئات",
-      title: "زهرة لكل مناسبة",
+      title: "اختاروا حسب الفئة",
       cta: "شاهد الفئة"
     },
     signature: {
       eyebrow: "الكتالوج",
       title: "أكثر تنسيقاتنا طلبًا",
-      note: "تشكيلة من التنسيقات والأسعار المعتمدة على قنوات الطلب لدينا — الكتالوج الكامل بجميع الفئات متوفر في صفحة الكتالوج.",
+      note: "الأسعار المعتمدة على قنوات الطلب لدينا. الكتالوج الكامل بجميع الفئات متوفر في صفحة الكتالوج.",
       cta: "شاهد الكتالوج الكامل",
       soldOut: "نفذ"
     },
     gallery: {
-      eyebrow: "بالصور",
+      eyebrow: "صور",
       title: "الورشة، كما هي",
-      body: "لمحة عن أحدث تنسيقاتنا — صناديق وباقات وتركيبات من ورشتنا بالدار البيضاء."
+      body: "لمحة عن أحدث تنسيقاتنا: صناديق وباقات وتركيبات من ورشتنا بالدار البيضاء."
     },
     video: {
-      eyebrow: "بالحركة",
+      eyebrow: "فيديو",
       title: "تُحضَّر يدويًا قبل كل توصيل",
-      body: "كل طلبية لوريست تُجمَّع زهرة بزهرة في ورشتنا، ثم تُغلَّف بعناية قبل أن تنطلق إليكم."
+      body: "كل طلبية تُجمَّع زهرة بزهرة في الورشة، ثم تُغلَّف قبل التوصيل."
     },
     process: {
       eyebrow: "كيف يعمل الأمر",
       title: "من الطلب إلى بابكم",
       s1t: "اختاروا", s1p: "تصفحوا كتالوج لوريست أو صفوا لنا المناسبة مباشرة عبر واتساب.",
       s2t: "نُحضّر", s2p: "كل باقة أو صندوق يُجمَّع يدويًا في ورشتنا، في نفس يوم الطلب.",
-      s3t: "التوصيل بالدار البيضاء", s3p: "التسليم إلى العنوان الذي تختارونه — رسوم توصيل ثابتة 17.00 درهم، في جميع أنحاء المدينة."
+      s3t: "التوصيل بالدار البيضاء", s3p: "التسليم إلى العنوان الذي تختارونه. رسوم توصيل ثابتة 17.00 درهم في جميع أنحاء المدينة."
     },
     proof: {
-      eyebrow: "ثقة عملائنا",
-      title: "مجتمع وفي، موسمًا بعد موسم",
-      stat: "5,0", statUnit: "／5 — متوسط تقييم الطلبيات التي وصّلتها Fleurs Alliance",
+      eyebrow: "آراء العملاء",
+      title: "تقييم الطلبيات التي وصّلناها",
+      stat: "5,0", statUnit: "/5، متوسط تقييم الطلبيات التي وصّلتها Fleurs Alliance",
       igTitle: "تابعوا تنسيقاتنا",
-      igBody: "أجمل واجهة لنا تبقى ورشتنا بالصور: تنسيقاتنا ترافق كل عرس وكل عيد ميلاد وكل موسم.",
+      igBody: "على إنستغرام نعرض تنسيقاتنا: الأعراس وأعياد الميلاد وجديد الموسم.",
       igCta: "شاهد @fleurs_alliance"
     },
     address: {
       eyebrow: "التوصيل",
       title: "تغيير العنوان",
-      body: "أدخلوا حيّكم لمعرفة آجال التوصيل التقديرية بالدار البيضاء.",
+      body: "أدخلوا حيّكم. نوصّل إلى جميع أنحاء الدار البيضاء.",
       inputLabel: "العنوان أو الحي",
       inputPlaceholder: "مثال: غوتييه، المعاريف، بورغونيا…",
       langLabel: "اللغة",
@@ -259,14 +261,14 @@ const FA_DICT = {
       eyebrow: "أين نجدكم",
       title: "الورشة، بغوتييه",
       addrLabel: "عنوان الورشة", addr: "72، زنقة موسى بن نصير، حي غوتييه، الدار البيضاء 20200",
-      hoursLabel: "أوقات العمل", hours: "مفتوح ابتداءً من 9 صباحًا، طوال أيام الأسبوع — يرجى التأكيد هاتفيًا قبل الزيارة",
+      hoursLabel: "أوقات العمل",       hours: "مفتوح ابتداءً من 9 صباحًا طوال أيام الأسبوع. أكدوا هاتفيًا قبل الزيارة.",
       phoneLabel: "الهاتف / واتساب", phone: "212 666-655 233+",
       igLabel: "إنستغرام", ig: "@fleurs_alliance",
       cta: "الاتجاهات",
       pin: "72 زنقة موسى بن نصير"
     },
     footer: {
-      tagline: "Floral & Events — زهور طبيعية واصطناعية ومجففة، تُوصَّل للمنازل بالدار البيضاء.",
+      tagline: "Floral & Events: زهور طبيعية واصطناعية ومجففة، تُوصَّل للمنازل بالدار البيضاء.",
       navH: "التصفح",
       catH: "الفئات",
       infoH: "معلومات",
@@ -275,30 +277,30 @@ const FA_DICT = {
       phone: "212 666-655 233+",
       ig: "إنستغرام @fleurs_alliance",
       hoursShort: "ابتداءً من 9 صباحًا، طوال الأسبوع",
-      line: "«الزهرة المختارة بعناية، هي وحدها من يتذكر المناسبة.»",
-      rights: "لوريست — Floral & Events، الدار البيضاء.",
+      line: "يُحضَّر يدويًا بغوتييه، ويُوصَّل في جميع أنحاء الدار البيضاء.",
+      rights: "لوريست، Floral & Events. الدار البيضاء.",
       credit: "تنسيقات من إعداد Fleurs Alliance. موقع مستقل، غير تابع لإنستغرام أو Glovo أو Yassir Food."
     },
     catPage: {
       eyebrow: "الكتالوج الكامل",
       title: "جميع تنسيقاتنا",
-      lede: "الأسعار بالدرهم المغربي (MAD). تتغير التنسيقات حسب الموسم وتوفر الزهور — راسلونا لتنسيق مخصص. المنتجات المُعلَّمة «نفذ» ستعود قريبًا.",
+      lede: "الأسعار بالدرهم المغربي (MAD). تتغير التنسيقات حسب الموسم وتوفر الزهور. راسلونا لتنسيق مخصص. المنتجات المُعلَّمة «نفذ» ستعود قريبًا.",
       cta: "اطلب هذا التنسيق",
-      note: "كتالوج غير شامل. الصور: تنسيقات حقيقية من ورشة Fleurs Alliance، مملوكة للوريست.",
+      note: "كتالوج غير شامل. الصور: تنسيقات حقيقية من ورشة Fleurs Alliance.",
       soldOut: "نفذ",
       all: "الكل"
     },
     contactPage: {
       eyebrow: "أين نجدكم",
       title: "لنتحدث عن طلبيتكم",
-      lede: "لأي طلب أو سؤال عن تنسيق أو طلب لمناسبة، أسرع طريقة هي مراسلتنا مباشرة عبر واتساب أو إنستغرام.",
+      lede: "للطلب أو السؤال، راسلونا عبر واتساب أو إنستغرام.",
       cardOrderH: "اطلب",
-      cardOrderP: "صفوا لنا المناسبة وميزانيتكم والتاريخ المطلوب — سنرد عليكم باقتراح مناسب.",
+      cardOrderP: "صفوا لنا المناسبة والميزانية والتاريخ. سنرد عليكم باقتراح.",
       cardVisitH: "زوروا الورشة",
       cardVisitP: "الورشة مفتوحة بحي غوتييه؛ مرّوا بنا أو اتصلوا قبل التنقل.",
       faqH: "أسئلة متكررة",
-      faq1q: "هل توصلون إلى جميع أنحاء الدار البيضاء؟", faq1a: "نعم — رسوم توصيل ثابتة 17.00 درهم في جميع أنحاء الدار البيضاء؛ المدة الدقيقة تعتمد على حيّكم، تُؤكَّد عبر واتساب.",
-      faq2q: "هل يمكن الطلب لعرس أو مناسبة؟", faq2a: "نعم — ديكور الحفل، وسط الموائد والتنسيقات المخصصة ممكنة، تُناقش مسبقًا حسب التاريخ والمكان.",
+      faq1q: "هل توصلون إلى جميع أنحاء الدار البيضاء؟", faq1a: "نعم. رسوم توصيل ثابتة 17.00 درهم في جميع أنحاء الدار البيضاء. المدة الدقيقة تعتمد على حيّكم، وتُؤكَّد عبر واتساب.",
+      faq2q: "هل يمكن الطلب لعرس أو مناسبة؟", faq2a: "نعم. ديكور الحفل ووسط الموائد والتنسيقات المخصصة ممكنة. نناقشها مسبقًا حسب التاريخ والمكان.",
       faq3q: "ما هي وسائل الطلب المتاحة؟", faq3a: "مباشرة عبر الهاتف أو واتساب، عبر صفحتنا في إنستغرام، أو عبر تطبيقي Glovo و Yassir Food باسم Fleurs Alliance."
     },
     langNames: { fr: "FR", ar: "ع" }

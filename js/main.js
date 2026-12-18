@@ -21,7 +21,41 @@
     initAddressSwitcher();
     initGalleryLightbox();
     initLangSwitcher();
+    initHeroParallax();
   });
+
+  /* ---- Keep keyboard focus inside an open dialog, and return focus on close. ---- */
+  function trapFocus(container, e){
+    if(e.key !== "Tab") return;
+    const nodes = Array.from(container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter(el=> el.getClientRects().length > 0);
+    if(!nodes.length) return;
+    const first = nodes[0], last = nodes[nodes.length - 1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+
+  /* ---- Hero parallax. A short drift on the arch photo, skipped for
+     reduced-motion users and when the hero is off screen. ---- */
+  function initHeroParallax(){
+    const hero = document.querySelector(".hero");
+    const photo = document.querySelector(".hero-photo");
+    if(!hero || !photo) return;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let ticking = false;
+    function update(){
+      const rect = hero.getBoundingClientRect();
+      if(rect.bottom > 0 && rect.top < window.innerHeight){
+        const y = Math.max(0, -rect.top);
+        photo.style.transform = `translate3d(0, ${y * 0.06}px, 0) scale(1.08)`;
+      }
+      ticking = false;
+    }
+    window.addEventListener("scroll", ()=>{
+      if(!ticking){ requestAnimationFrame(update); ticking = true; }
+    }, { passive:true });
+    update();
+  }
 
   function initLangSwitcher(){
     const switchers = document.querySelectorAll("[data-lang-switcher]");
@@ -77,8 +111,8 @@
   function initNav(){
     const nav = document.querySelector(".nav");
     if(!nav) return;
-    const hasHero = document.querySelector(".hero");
-    if(hasHero) nav.classList.add("on-hero");
+    const hasDarkTop = document.querySelector(".hero, .page-header");
+    if(hasDarkTop) nav.classList.add("on-hero");
 
     function update(){
       if(window.scrollY > 60){
@@ -96,8 +130,10 @@
     const closeBtn = document.querySelector("[data-menu-close]");
     const menu = document.querySelector(".mobile-menu");
     if(!openBtn || !menu) return;
+    menu.setAttribute("aria-hidden", "true");
     openBtn.addEventListener("click", ()=>{
       menu.classList.add("open");
+      menu.setAttribute("aria-hidden", "false");
       openBtn.setAttribute("aria-expanded", "true");
       document.body.style.overflow = "hidden";
       const firstLink = menu.querySelector("nav a");
@@ -105,33 +141,38 @@
     });
     closeBtn.addEventListener("click", closeMenu);
     menu.querySelectorAll("a").forEach(a=>a.addEventListener("click", closeMenu));
+    menu.addEventListener("keydown", (e)=> trapFocus(menu, e));
     document.addEventListener("keydown", (e)=>{
       if(e.key === "Escape" && menu.classList.contains("open")) closeMenu();
     });
     function closeMenu(){
       menu.classList.remove("open");
+      menu.setAttribute("aria-hidden", "true");
       openBtn.setAttribute("aria-expanded", "false");
       document.body.style.overflow = "";
       openBtn.focus();
     }
   }
 
+  let revealObserver = null;
   function initReveals(){
-    const items = document.querySelectorAll(".reveal");
+    const items = document.querySelectorAll(".reveal:not([data-reveal-ready])");
     if(!items.length) return;
     if(!("IntersectionObserver" in window)){
-      items.forEach(el=>el.classList.add("in"));
+      items.forEach(el=>{ el.classList.add("in"); el.setAttribute("data-reveal-ready", ""); });
       return;
     }
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold:.14, rootMargin:"0px 0px -40px 0px" });
-    items.forEach(el=>io.observe(el));
+    if(!revealObserver){
+      revealObserver = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add("in");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold:.14, rootMargin:"0px 0px -40px 0px" });
+    }
+    items.forEach(el=>{ el.setAttribute("data-reveal-ready", ""); revealObserver.observe(el); });
   }
 
   /* ---- Category tiles (home + catalogue quick nav) ---- */
@@ -172,12 +213,15 @@
         items = items.slice(0, limit);
         ledgerEl.innerHTML = items.map((p, i)=>{
           const priceLabel = lang === "ar" ? (p.price + " د.م.") : (p.price + " MAD");
+          const cat = LORIST_CATEGORIES.find(c=>c.slug === p.cat);
+          const catLabel = cat ? (lang === "ar" ? cat.ar : cat.fr) : "";
           return `<article class="product-card reveal${p.out ? ' is-out' : ''}" style="--i:${i%8}">
             <div class="product-media">
               <img src="${p.img}" alt="${p.name}" loading="lazy" width="480" height="480">
               ${p.out ? `<span class="badge-out">${dict.catPage.soldOut}</span>` : ""}
             </div>
             <div class="product-body">
+              <span class="product-cat">${catLabel}</span>
               <h4>${p.name}</h4>
               ${p.out
                 ? `<span class="product-price product-price-out">${dict.catPage.soldOut}</span>`
@@ -195,24 +239,36 @@
       const tabsWrap = document.querySelector("[data-cat-tabs]");
       if(tabsWrap && mode === "full"){
         const dict = FA_DICT[document.documentElement.lang];
-        const hashCat = window.location.hash ? window.location.hash.slice(1) : null;
-        const initial = LORIST_CATEGORIES.some(c=>c.slug===hashCat) ? hashCat : "all";
-        tabsWrap.innerHTML = `<button class="cat-tab" data-cat="all" aria-selected="${initial==='all'}">${dict.catPage.all}</button>` +
+        function catFromHash(){
+          const hashCat = window.location.hash ? window.location.hash.slice(1) : null;
+          return LORIST_CATEGORIES.some(c=>c.slug===hashCat) ? hashCat : "all";
+        }
+        function selectTab(cat, scrollIntoView){
+          tabsWrap.querySelectorAll(".cat-tab").forEach(btn=>{
+            const on = btn.getAttribute("data-cat") === cat;
+            btn.setAttribute("aria-selected", on ? "true" : "false");
+            btn.setAttribute("tabindex", on ? "0" : "-1");
+          });
+          render(cat);
+          if(scrollIntoView) tabsWrap.scrollIntoView({ behavior:"smooth", block:"start" });
+        }
+        const initial = catFromHash();
+        tabsWrap.innerHTML = `<button type="button" class="cat-tab" role="tab" data-cat="all" aria-selected="${initial==='all'}">${dict.catPage.all}</button>` +
           LORIST_CATEGORIES.map((c)=>{
             const label = document.documentElement.lang === "ar" ? c.ar : c.fr;
-            return `<button class="cat-tab" data-cat="${c.slug}" aria-selected="${initial===c.slug}">${label}</button>`;
+            return `<button type="button" class="cat-tab" role="tab" data-cat="${c.slug}" aria-selected="${initial===c.slug}">${label}</button>`;
           }).join("");
         tabsWrap.querySelectorAll(".cat-tab").forEach(btn=>{
           btn.addEventListener("click", ()=>{
-            tabsWrap.querySelectorAll(".cat-tab").forEach(b=>b.setAttribute("aria-selected","false"));
-            btn.setAttribute("aria-selected","true");
             const cat = btn.getAttribute("data-cat");
             history.replaceState(null, "", cat === "all" ? window.location.pathname : "#"+cat);
-            render(cat);
-            tabsWrap.scrollIntoView({ behavior:"smooth", block:"start" });
+            selectTab(cat, true);
           });
         });
-        render(initial);
+        // Category tiles and footer links point to catalogue.html#slug —
+        // follow hash changes on the same page so the filter actually applies.
+        window.addEventListener("hashchange", ()=> selectTab(catFromHash(), false));
+        selectTab(initial, false);
       } else {
         render("all");
       }
@@ -290,7 +346,10 @@
       });
     });
 
+    const panel = modal.querySelector(".address-panel");
+    let lastFocus = null;
     function open(){
+      lastFocus = document.activeElement;
       input.value = getSaved();
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
@@ -298,14 +357,17 @@
       setTimeout(()=> input.focus(), 50);
     }
     function close(){
+      if(!modal.classList.contains("open")) return;
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
+      if(lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
     }
 
     openBtns.forEach(b=> b.addEventListener("click", open));
-    closeBtn.addEventListener("click", close);
+    modal.querySelectorAll("[data-address-close]").forEach(b=> b.addEventListener("click", close));
     modal.addEventListener("click", (e)=>{ if(e.target === modal) close(); });
+    if(panel) panel.addEventListener("keydown", (e)=> trapFocus(modal, e));
     document.addEventListener("keydown", (e)=>{ if(e.key === "Escape" && modal.classList.contains("open")) close(); });
 
     form.addEventListener("submit", (e)=>{
